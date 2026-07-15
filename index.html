@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Protex Roofing, LLC · Tampa's Premier Roofing</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Fonts: Inter + Plus Jakarta Sans for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* ─── ADVANCED CUSTOM STYLES ─── */
+    * { scroll-behavior: smooth; margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #0F172A;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    /* ─── COLOR TOKENS ─── */
+    :root {
+      --slate: #0F172A;
+      --navy: #1E293B;
+      --gold: #F59E0B;
+      --gold-light: #FBBF24;
+      --gold-dark: #D97706;
+      --white: #F8FAFC;
+      --gray-light: #CBD5E1;
+    }
+
+    .bg-slate { background-color: var(--slate); }
+    .bg-navy { background-color: var(--navy); }
+    .text-gold { color: var(--gold); }
+    .border-gold { border-color: var(--gold); }
+    .bg-gold { background-color: var(--gold); }
+    .hover\:bg-gold-dark:hover { background-color: var(--gold-dark); }
+    .text-white-soft { color: var(--white); }
+
+    /* ─── GLASS HEADER ─── */
+    .glass-header {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.12);
+      transition: all 0.3s ease;
+    }
+    .glass-header.scrolled {
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn-gold {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0F172A;
+      font-weight: 700;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 35px rgba(245, 158, 11, 0.45);
+    }
+    .btn-gold:active { transform: scale(0.97); }
+
+    .btn-outline-gold {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: #0F172A;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.2);
+    }
+
+    /* ─── HERO GRADIENT TEXT ─── */
+    .gradient-text {
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── SERVICE CARDS ─── */
+    .service-card {
+      background: #1E293B;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(245, 158, 11, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #F59E0B, #FBBF24);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(245, 158, 11, 0.3);
+      box-shadow: 0 20px 50px -12px rgba(0,0,0,0.5);
+    }
+    .service-icon {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #F59E0B, #FBBF24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover .service-icon { transform: scale(1.15) rotate(-3deg); }
+
+    /* ─── REVIEW CARDS ─── */
+    .review-card {
+      background: #1E293B;
+      border-radius: 20px;
+      padding: 1.8rem;
+      border: 1px solid rgba(245, 158, 11, 0.08);
+      transition: all 0.3s ease;
+    }
+    .review-card:hover {
+      border-color: rgba(245, 158, 11, 0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    /* ─── CALCULATOR / FORM STYLES ─── */
+    .calc-step-card {
+      background: #1E293B;
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .calc-step-card:hover { border-color: rgba(245, 158, 11, 0.3); }
+    .calc-step-card.active {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.05);
+    }
+    .calc-step-card .check-mark {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .calc-step-card.active .check-mark { opacity: 1; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: #334155;
+      outline: none;
+      transition: background 0.3s;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F59E0B;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+      transition: 0.2s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F59E0B;
+      cursor: pointer;
+      border: none;
+    }
+
+    .form-input {
+      background: #0F172A;
+      border: 2px solid #334155;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      width: 100%;
+      color: #F8FAFC;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    .form-input:focus {
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+      outline: none;
+    }
+    .form-input::placeholder { color: #64748B; }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-step {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1E293B;
+      border: 2px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.4s ease;
+      color: #94A3B8;
+    }
+    .progress-step.active {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.15);
+      color: #F59E0B;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.1);
+    }
+    .progress-step.completed {
+      border-color: #22C55E;
+      background: rgba(34, 197, 94, 0.15);
+      color: #22C55E;
+    }
+    .progress-line {
+      flex: 1;
+      height: 2px;
+      background: #334155;
+      transition: background 0.5s ease;
+    }
+    .progress-line.completed { background: #22C55E; }
+
+    /* ─── RESPONSIVE TWEAKS ─── */
+    @media (max-width: 640px) {
+      .service-card { padding: 1.5rem 1rem; }
+      .service-icon { font-size: 2.2rem; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── CUSTOM SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D97706; }
+
+    /* ─── MISC ─── */
+    .glow-gold {
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.08);
+    }
+    .border-gold-subtle { border-color: rgba(245, 158, 11, 0.15); }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  STICKY GLASS HEADER                                   -->
+<!-- ════════════════════════════════════════════════════════ -->
+<header class="glass-header fixed top-0 left-0 right-0 z-50" id="mainHeader">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-11 h-11 bg-gold rounded-xl flex items-center justify-center text-slate font-black text-lg shadow-lg shadow-gold/20">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <div>
+        <span class="text-white font-extrabold text-xl sm:text-2xl tracking-tight block leading-tight">
+          Protex <span class="text-gold">Roofing</span>
+        </span>
+        <span class="text-[10px] font-semibold text-gold/70 tracking-[0.2em] uppercase hidden sm:block -mt-0.5">Tampa's Trusted</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav + CTA -->
+    <div class="flex items-center gap-4 sm:gap-6">
+      <a href="tel:+18136547663" class="flex items-center gap-2 text-gray-300 hover:text-gold transition-colors duration-200 group">
+        <span class="bg-gold/10 p-2 rounded-full group-hover:bg-gold/20 transition-colors">
+          <i class="fas fa-phone-alt text-gold text-sm"></i>
+        </span>
+        <span class="hidden md:inline font-semibold text-sm">(813) 654-7663</span>
+      </a>
+      <a href="#estimate" class="btn-gold text-sm px-5 py-2.5 flex items-center gap-2">
+        <i class="fas fa-calculator"></i>
+        <span class="hidden xs:inline">Get Estimate</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  HERO SECTION                                          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-slate">
+  <!-- Background gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-br from-slate via-navy to-slate opacity-80"></div>
+  <!-- Abstract shapes -->
+  <div class="absolute top-0 right-0 w-1/2 h-full bg-gold/5 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-0 left-0 w-1/3 h-1/2 bg-gold/5 blur-3xl rounded-full"></div>
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 py-16 md:py-24">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left Content -->
+      <div class="text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-gold/10 border border-gold/20 rounded-full px-4 py-1.5 text-sm font-medium text-gold mb-6">
+          <span class="w-2 h-2 bg-gold rounded-full animate-pulse"></span>
+          Serving Tampa since 2012
+        </div>
+        
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight text-white">
+          Tampa’s Premier <br />
+          <span class="gradient-text">Shield Against Storms</span>
+        </h1>
+        
+        <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+          Certified 5.0★ roofing experts. From storm repair to full replacement — we protect what matters most.
+        </p>
+        
+        <div class="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
+          <a href="#estimate" class="btn-gold text-base px-8 py-3.5 flex items-center gap-2">
+            <i class="fas fa-file-invoice"></i> Instant Roof Estimate
+          </a>
+          <a href="tel:+18136547663" class="btn-outline-gold text-base px-7 py-3.5 flex items-center gap-2">
+            <i class="fas fa-phone"></i> Call Dispatch
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="mt-10 flex flex-wrap items-center gap-6 text-sm justify-center lg:justify-start">
+          <span class="flex items-center gap-2 text-gray-300"><i class="fas fa-star text-gold"></i> 5.0★ (Certified Reviews)</span>
+          <span class="hidden sm:inline text-gray-600">|</span>
+          <span class="flex items-center gap-2 text-gray-300"><i class="fas fa-shield-halved text-gold"></i> Lic #CCC1330576</span>
+          <span class="hidden sm:inline text-gray-600">|</span>
+          <span class="flex items-center gap-2 text-gray-300"><i class="fas fa-clock text-gold"></i> Open until 5PM</span>
+        </div>
+      </div>
+
+      <!-- Right: Hero Image Placeholder -->
+      <div class="relative">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-gold/10 border border-gold/10">
+          <img 
+            src="https://images.unsplash.com/photo-1632778149955-e80f8ceca2b8?w=800&h=600&fit=crop&crop=center&auto=format" 
+            alt="Tampa Roofing Professionals" 
+            class="w-full h-[320px] sm:h-[400px] object-cover"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate/60 via-transparent to-transparent"></div>
+          <!-- Floating badge -->
+          <div class="absolute bottom-4 left-4 bg-slate/80 backdrop-blur-md rounded-xl px-4 py-2 border border-gold/20 flex items-center gap-3">
+            <i class="fas fa-check-circle text-gold text-xl"></i>
+            <div>
+              <p class="text-white font-bold text-sm">5.0 ★ Google Rating</p>
+              <p class="text-gray-400 text-xs">76+ verified reviews</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  ROOF COST CALCULATOR (Gamified Lead Magnet)          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section id="estimate" class="py-20 bg-navy">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-gold/10 text-gold font-semibold px-5 py-1.5 rounded-full text-sm tracking-wide border border-gold/20">
+        <i class="fas fa-calculator mr-2"></i>Free Estimate
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-4">
+        Roof Cost <span class="text-gold">Calculator</span>
+      </h2>
+      <p class="text-gray-400 mt-3 max-w-2xl mx-auto">Select your roof type & size — get an instant rough range, then unlock your detailed PDF report.</p>
+    </div>
+
+    <div class="bg-slate/60 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-gold/10 shadow-2xl">
+      <!-- Step 1: Roof Type -->
+      <div id="calcStep1" class="calc-step">
+        <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+          <span class="bg-gold/20 text-gold w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">1</span>
+          Select Roof Type
+        </h3>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="calc-step-card active" data-roof="shingle" onclick="selectRoof(this, 'shingle')">
+            <i class="fas fa-house-chimney text-2xl text-gold"></i>
+            <p class="text-white font-semibold mt-2 text-sm">Shingle</p>
+            <span class="check-mark text-gold text-xs"><i class="fas fa-check-circle"></i></span>
+          </div>
+          <div class="calc-step-card" data-roof="metal" onclick="selectRoof(this, 'metal')">
+            <i class="fas fa-industry text-2xl text-gold"></i>
+            <p class="text-white font-semibold mt-2 text-sm">Metal</p>
+            <span class="check-mark text-gold text-xs"><i class="fas fa-check-circle"></i></span>
+          </div>
+          <div class="calc-step-card" data-roof="tile" onclick="selectRoof(this, 'tile')">
+            <i class="fas fa-archway text-2xl text-gold"></i>
+            <p class="text-white font-semibold mt-2 text-sm">Tile</p>
+            <span class="check-mark text-gold text-xs"><i class="fas fa-check-circle"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Square Footage -->
+      <div id="calcStep2" class="calc-step mt-8">
+        <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+          <span class="bg-gold/20 text-gold w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">2</span>
+          Home Square Footage
+        </h3>
+        <div class="flex items-center gap-4">
+          <input type="range" id="sqftSlider" min="1000" max="5000" step="100" value="2000" class="flex-1" oninput="updateSqft(this.value)" />
+          <span class="text-gold font-bold text-xl min-w-[80px] text-center" id="sqftDisplay">2,000</span>
+        </div>
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span>1,000 sq ft</span>
+          <span>5,000+ sq ft</span>
+        </div>
+      </div>
+
+      <!-- Result + Lead Lock -->
+      <div id="calcResult" class="mt-8 p-4 bg-gold/5 rounded-2xl border border-gold/20">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p class="text-gray-400 text-sm">Estimated Range</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-gold" id="priceRange">$8,000 – $12,000</p>
+            <p class="text-gray-500 text-xs mt-1">*Based on average Tampa rates</p>
+          </div>
+          <button onclick="unlockPDF()" class="btn-gold text-sm px-6 py-2.5 flex items-center gap-2">
+            <i class="fas fa-file-pdf"></i> Unlock Detailed PDF
+          </button>
+        </div>
+        <!-- Hidden lead capture (shows on unlock) -->
+        <div id="leadCapture" class="hidden mt-6 pt-6 border-t border-gold/10">
+          <p class="text-white font-semibold text-sm mb-3">Enter your details to get the full report:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="calcName" placeholder="Full Name" class="form-input" />
+            <input type="tel" id="calcPhone" placeholder="Phone" class="form-input" />
+            <input type="text" id="calcZip" placeholder="Tampa ZIP" class="form-input" />
+          </div>
+          <button onclick="submitPDFLead()" class="btn-gold w-full mt-3 text-sm py-2.5 flex items-center justify-center gap-2">
+            <i class="fas fa-download"></i> Download PDF Report
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  CORE SERVICES GRID                                    -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="py-20 bg-slate">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-gold/10 text-gold font-semibold px-5 py-1.5 rounded-full text-sm tracking-wide border border-gold/20">
+        <i class="fas fa-tools mr-2"></i>Our Expertise
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-4">
+        Premium <span class="text-gold">Roofing Services</span>
+      </h2>
+      <p class="text-gray-400 mt-3 max-w-2xl mx-auto">Specialized solutions for Tampa's unique climate and architectural styles.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Service 1 -->
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-house"></i></div>
+        <h3 class="text-xl font-bold text-white mt-4">Shingle Roofs</h3>
+        <p class="text-gray-400 text-sm mt-2 leading-relaxed">Durable asphalt shingles with 30-year warranties. Perfect for Tampa's heat and storms.</p>
+        <div class="mt-4 text-gold text-sm font-semibold flex items-center gap-1">Learn More <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card reveal" style="transition-delay: 0.1s;">
+        <div class="service-icon"><i class="fas fa-building"></i></div>
+        <h3 class="text-xl font-bold text-white mt-4">Commercial Metal</h3>
+        <p class="text-gray-400 text-sm mt-2 leading-relaxed">Standing seam & corrugated metal roofing. Energy-efficient, fire-resistant, and built to last.</p>
+        <div class="mt-4 text-gold text-sm font-semibold flex items-center gap-1">Learn More <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card reveal" style="transition-delay: 0.2s;">
+        <div class="service-icon"><i class="fas fa-cloud-sun"></i></div>
+        <h3 class="text-xl font-bold text-white mt-4">Emergency Storm Repair</h3>
+        <p class="text-gray-400 text-sm mt-2 leading-relaxed">24/7 rapid response for hurricane and storm damage. We work with all insurance carriers.</p>
+        <div class="mt-4 text-gold text-sm font-semibold flex items-center gap-1">Learn More <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  LIVE TRUST & REVIEW CAROUSEL                          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="py-20 bg-navy">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-gold/10 text-gold font-semibold px-5 py-1.5 rounded-full text-sm tracking-wide border border-gold/20">
+        <i class="fas fa-star mr-2"></i>5.0 ★ Google Rating
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-4">
+        What Tampa <span class="text-gold">Homeowners Say</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Review 1 -->
+      <div class="review-card">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="flex text-gold text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <span class="text-xs text-gold/70 flex items-center gap-1"><i class="fas fa-badge-check"></i> Verified</span>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed">“Protex replaced our entire roof after Hurricane Ian. They handled the insurance claim and finished ahead of schedule. Flawless.”</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold font-bold">RC</div>
+          <div>
+            <p class="text-white font-semibold text-sm">Robert C.</p>
+            <p class="text-gray-500 text-xs">Tampa, FL · 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="flex text-gold text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <span class="text-xs text-gold/70 flex items-center gap-1"><i class="fas fa-badge-check"></i> Verified</span>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed">“The metal roof they installed on our commercial building is stunning. Energy bills dropped 20%. Highly professional team.”</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold font-bold">AM</div>
+          <div>
+            <p class="text-white font-semibold text-sm">Amanda M.</p>
+            <p class="text-gray-500 text-xs">Brandon, FL · 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="flex text-gold text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <span class="text-xs text-gold/70 flex items-center gap-1"><i class="fas fa-badge-check"></i> Verified</span>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed">“Emergency storm repair on a Sunday. They had a tarp up within 2 hours and replaced the roof the next week. Absolute lifesavers.”</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold font-bold">DS</div>
+          <div>
+            <p class="text-white font-semibold text-sm">Dave S.</p>
+            <p class="text-gray-500 text-xs">Wesley Chapel, FL · 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  MULTI-STEP BOOKING FORM (Wizard)                     -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section id="booking" class="py-20 bg-slate">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-gold/10 text-gold font-semibold px-5 py-1.5 rounded-full text-sm tracking-wide border border-gold/20">
+        <i class="fas fa-clipboard-list mr-2"></i>Book Inspection
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">
+        Schedule Your <span class="text-gold">On-Site Inspection</span>
+      </h2>
+      <p class="text-gray-400 mt-3">Free, no-obligation estimate from a certified Protex inspector.</p>
+    </div>
+
+    <div class="bg-navy/60 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-gold/10 shadow-2xl">
+      <!-- Progress Bar -->
+      <div class="flex items-center gap-2 mb-8">
+        <div class="progress-step active" id="step1Indicator">1</div>
+        <div class="progress-line" id="line1"></div>
+        <div class="progress-step" id="step2Indicator">2</div>
+        <div class="progress-line" id="line2"></div>
+        <div class="progress-step" id="step3Indicator">3</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="bookingStep1" class="booking-step">
+        <h3 class="text-white font-bold text-lg mb-4">📋 Step 1: Property Details</h3>
+        <div class="space-y-4">
+          <input type="text" id="bName" placeholder="Full Name" class="form-input" />
+          <input type="text" id="bAddress" placeholder="Street Address, Tampa, FL" class="form-input" />
+          <input type="text" id="bZip" placeholder="Zip Code" class="form-input" />
+        </div>
+        <button onclick="nextStep(2)" class="btn-gold w-full mt-4 py-3 text-sm flex items-center justify-center gap-2">
+          Next Step <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Step 2 (hidden) -->
+      <div id="bookingStep2" class="booking-step hidden">
+        <h3 class="text-white font-bold text-lg mb-4">🔍 Step 2: Roof Condition</h3>
+        <div class="space-y-4">
+          <select class="form-input" id="bRoofAge">
+            <option value="">Roof Age</option>
+            <option>0-5 years</option>
+            <option>6-10 years</option>
+            <option>11-20 years</option>
+            <option>20+ years</option>
+          </select>
+          <select class="form-input" id="bIssue">
+            <option value="">Primary Concern</option>
+            <option>Leaks / Water Damage</option>
+            <option>Missing Shingles</option>
+            <option>Storm Damage</option>
+            <option>General Inspection</option>
+          </select>
+          <textarea class="form-input" id="bNotes" placeholder="Additional notes (optional)" rows="2"></textarea>
+        </div>
+        <div class="flex gap-3 mt-4">
+          <button onclick="prevStep(1)" class="btn-outline-gold text-sm py-2.5 px-6 flex-1">Back</button>
+          <button onclick="nextStep(3)" class="btn-gold text-sm py-2.5 px-6 flex-1 flex items-center justify-center gap-2">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3 (hidden) -->
+      <div id="bookingStep3" class="booking-step hidden">
+        <h3 class="text-white font-bold text-lg mb-4">📞 Step 3: Contact & Confirm</h3>
+        <div class="space-y-4">
+          <input type="tel" id="bPhone" placeholder="Phone Number" class="form-input" />
+          <input type="email" id="bEmail" placeholder="Email Address" class="form-input" />
+          <div class="flex items-center gap-2 text-sm text-gray-300">
+            <input type="checkbox" id="bAgree" class="accent-gold" />
+            <label for="bAgree">I agree to receive inspection reminders</label>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-4">
+          <button onclick="prevStep(2)" class="btn-outline-gold text-sm py-2.5 px-6 flex-1">Back</button>
+          <button onclick="submitBooking()" class="btn-gold text-sm py-2.5 px-6 flex-1 flex items-center justify-center gap-2">
+            <i class="fas fa-check-circle"></i> Submit Booking
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                -->
+<!-- ════════════════════════════════════════════════════════ -->
+<footer class="bg-slate border-t border-gold/10 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+      <div class="text-center md:text-left">
+        <div class="flex items-center gap-2 justify-center md:justify-start">
+          <div class="w-8 h-8 bg-gold rounded-lg flex items-center justify-center text-slate">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+          <span class="font-extrabold text-white text-lg">Protex <span class="text-gold">Roofing</span></span>
+        </div>
+        <p class="text-gray-400 mt-2">
+          <i class="fas fa-map-pin text-gold mr-1.5"></i>
+          10184 Fisher Ave A, Tampa, FL 33619
+        </p>
+        <p class="text-gray-400 text-xs mt-0.5">
+          <i class="far fa-clock text-gold mr-1.5"></i>
+          Open Daily · Closes 5:00 PM
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 justify-center">
+        <a href="tel:+18136547663" class="text-gold font-bold hover:text-gold/80 transition-colors flex items-center gap-2">
+          <i class="fas fa-phone-alt"></i> (813) 654-7663
+        </a>
+        <span class="hidden sm:inline text-gray-600">|</span>
+        <span class="text-gray-500 text-xs">© 2026 Protex Roofing, LLC</span>
+        <span class="hidden sm:inline text-gray-600">|</span>
+        <span class="text-gray-500 text-xs flex items-center gap-1">
+          <i class="fas fa-star text-gold"></i> 5.0 ★ Certified
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  JAVASCRIPT — All Interactive Logic                   -->
+<!-- ════════════════════════════════════════════════════════ -->
+<script>
+  (function() {
+    'use strict';
+
+    // ─── HEADER SCROLL EFFECT ───
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 30) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    });
+
+    // ─── SCROLL REVEAL ───
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('visible'));
+    }
+
+    // ─── ROOF CALCULATOR ───
+    window.selectRoof = function(el, type) {
+      document.querySelectorAll('.calc-step-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      updatePrice();
+    };
+
+    window.updateSqft = function(val) {
+      document.getElementById('sqftDisplay').textContent = parseInt(val).toLocaleString();
+      updatePrice();
+    };
+
+    function updatePrice() {
+      const roofType = document.querySelector('.calc-step-card.active')?.dataset.roof || 'shingle';
+      const sqft = parseInt(document.getElementById('sqftSlider').value) || 2000;
+      const base = { shingle: 7, metal: 12, tile: 15 };
+      const perSqft = base[roofType] || 7;
+      const low = Math.round(sqft * perSqft * 0.95);
+      const high = Math.round(sqft * perSqft * 1.4);
+      document.getElementById('priceRange').textContent = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+    }
+    updatePrice();
+
+    // ─── UNLOCK PDF (Lead Capture) ───
+    window.unlockPDF = function() {
+      const capture = document.getElementById('leadCapture');
+      capture.classList.toggle('hidden');
+    };
+
+    window.submitPDFLead = function() {
+      const name = document.getElementById('calcName').value.trim();
+      const phone = document.getElementById('calcPhone').value.trim();
+      const zip = document.getElementById('calcZip').value.trim();
+      if (!name || !phone || !zip) {
+        alert('Please fill in all fields to download your PDF report.');
+        return;
+      }
+      alert(`✅ Thanks, ${name}! Your detailed PDF report is ready for download.\nWe'll also send a copy to your phone: ${phone}`);
+      // Simulate download
+      const link = document.createElement('a');
+      link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Protex Roofing — Detailed Estimate Report\n\n' +
+        'Client: ' + name + '\nPhone: ' + phone + '\nZIP: ' + zip + '\nRoof Type: ' +
+        document.querySelector('.calc-step-card.active')?.dataset.roof || 'N/A' + '\nSq Ft: ' +
+        document.getElementById('sqftSlider').value + '\nEstimated Range: ' +
+        document.getElementById('priceRange').textContent);
+      link.download = 'Protex_Roofing_Estimate.txt';
+      link.click();
+    };
+
+    // ─── MULTI-STEP BOOKING ───
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    window.nextStep = function(step) {
+      if (step > totalSteps) return;
+      currentStep = step;
+      updateBookingUI();
+    };
+
+    window.prevStep = function(step) {
+      currentStep = step;
+      updateBookingUI();
+    };
+
+    function updateBookingUI() {
+      for (let i = 1; i <= totalSteps; i++) {
+        const el = document.getElementById('bookingStep' + i);
+        if (i === currentStep) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+
+        const ind = document.getElementById('step' + i + 'Indicator');
+        ind.classList.remove('active', 'completed');
+        if (i < currentStep) ind.classList.add('completed');
+        else if (i === currentStep) ind.classList.add('active');
+
+        if (i < totalSteps) {
+          const line = document.getElementById('line' + i);
+          if (i < currentStep) line.classList.add('completed');
+          else line.classList.remove('completed');
+        }
+      }
+    }
+
+    window.submitBooking = function() {
+      const name = document.getElementById('bName').value.trim();
+      const address = document.getElementById('bAddress').value.trim();
+      const zip = document.getElementById('bZip').value.trim();
+      const phone = document.getElementById('bPhone').value.trim();
+      const email = document.getElementById('bEmail').value.trim();
+      const age = document.getElementById('bRoofAge').value;
+      const issue = document.getElementById('bIssue').value;
+
+      if (!name || !address || !zip || !phone || !email || !age || !issue) {
+        alert('Please complete all fields to schedule your inspection.');
+        return;
+      }
+
+      alert(`✅ Thank you, ${name}! Your on-site inspection request has been received.\n\n` +
+        `📍 ${address}, Tampa, FL ${zip}\n` +
+        `📞 We'll call you at ${phone} within 24 hours to confirm.`);
+
+      // Reset form
+      document.querySelectorAll('#booking input, #booking textarea, #booking select').forEach(el => el.value = '');
+      currentStep = 1;
+      updateBookingUI();
+    };
+
+    // ─── SMOOTH ANCHOR SCROLL ───
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const pos = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: pos, behavior: 'smooth' });
+        }
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
